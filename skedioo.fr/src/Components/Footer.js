@@ -3,7 +3,7 @@ import logoWhite from '../assets/img/logowhite.svg';
 function Footer({ isLegalPage = false }) {
   const homeHref = isLegalPage ? '/#accueil' : '#accueil';
   const solutionHref = isLegalPage ? '/#solution' : '#solution';
-  const fonctionnalitesHref = isLegalPage ? '/#fonctionnalités' : '#fonctionnalités';
+  const fonctionnalitesHref = isLegalPage ? '/#fonctionnalites' : '#fonctionnalites';
 
   return (
     <footer className="site-footer" id="contact">

@@ -1,6 +1,29 @@
+const LAST_UPDATED = 'mercredi 10 juin 2026';
+
+function renderParagraph(paragraph) {
+  if (paragraph === 'contact@skedioo.fr') {
+    return <a href="mailto:contact@skedioo.fr">contact@skedioo.fr</a>;
+  }
+  if (paragraph === 'Email : contact@skedioo.fr') {
+    return (
+      <>
+        Email : <a href="mailto:contact@skedioo.fr">contact@skedioo.fr</a>
+      </>
+    );
+  }
+  if (paragraph === 'Site web : https://www.skedioo.fr') {
+    return (
+      <>
+        Site web : <a href="https://www.skedioo.fr">https://www.skedioo.fr</a>
+      </>
+    );
+  }
+  return paragraph;
+}
+
 const legalSections = [
   {
-    title: '1. Introduction',
+    title: '1. Présentation',
     content: [
       'Skedioo est une application professionnelle dédiée au suivi et à la gestion des projets de construction.',
       'La présente politique de confidentialité explique comment les données sont collectées, utilisées, stockées et protégées lors de l\'utilisation de l\'application Skedioo.',
@@ -77,15 +100,17 @@ const legalSections = [
       'La maintenance technique',
       'La sécurité des infrastructures',
     ],
-    footer:
-      'Ces prestataires sont soumis à des obligations strictes de confidentialité et de protection des données. Skedioo ne vend ni ne partage les données personnelles avec des tiers à des fins commerciales.',
+    footer: [
+      'Ces prestataires sont soumis à des obligations strictes de confidentialité et de protection des données.',
+      'Skedioo ne vend ni ne partage les données personnelles avec des tiers à des fins commerciales.',
+    ],
   },
   {
     title: '7. Hébergement et transfert des données',
     content: [
       'Les données sont hébergées sur des serveurs sécurisés.',
-      'Dans la mesure du possible, les données sont hébergées au sein de l\'Union européenne.',
-      'En cas de transfert hors Union européenne, celui-ci sera réalisé conformément aux réglementations applicables en matière de protection des données.',
+      'Lorsque cela est possible, les données sont hébergées au sein de l\'Union européenne.',
+      'Si un transfert hors Union européenne devait être nécessaire, celui-ci serait réalisé conformément aux réglementations applicables en matière de protection des données.',
     ],
   },
   {
@@ -100,9 +125,9 @@ const legalSections = [
     ],
     trailingTitle: 'Ces mesures incluent notamment :',
     trailingItems: [
-      'Le chiffrement des communications',
-      'Une authentification sécurisée',
-      'Un contrôle d\'accès aux données',
+      'Chiffrement des communications',
+      'Authentification sécurisée',
+      'Contrôle d\'accès aux données',
     ],
   },
   {
@@ -131,12 +156,11 @@ const legalSections = [
       'Droit à la limitation du traitement',
       'Droit à la portabilité des données',
     ],
-    footer:[
-      'Toute demande peut être adressée à contact@skedioo.fr.',
+    footer: [
+      'Toute demande peut être adressée à :',
+      'contact@skedioo.fr',
       'Les utilisateurs disposent également du droit d\'introduire une réclamation auprès de la CNIL (Commission Nationale de l\'Informatique et des Libertés).',
-
-    ]
-      
+    ],
   },
   {
     title: '12. Données des mineurs',
@@ -148,15 +172,15 @@ const legalSections = [
     title: '13. Cookies et suivi',
     content: [
       'L\'application Skedioo n\'utilise pas de cookies ni de systèmes de suivi publicitaire.',
-      'Aucun profilage marketing n\'est effectué.',
+      'L\'application ne réalise aucun profilage marketing.',
     ],
   },
   {
     title: '14. Modification de la politique de confidentialité',
     content: [
       'Skedioo se réserve le droit de modifier la présente politique de confidentialité à tout moment afin de refléter les évolutions légales, techniques ou fonctionnelles du service.',
-      'En cas de modification importante, les utilisateurs seront informés dans l\'application ou par email lorsque cela est requis',
-      'La date de dernière mise à jour: Mercredi 10 Juin 2026',
+      'En cas de modification importante, les utilisateurs seront informés dans l\'application ou par email lorsque cela est requis.',
+      'La date de dernière mise à jour est indiquée en haut du document.',
     ],
   },
 ];
@@ -166,11 +190,14 @@ function ConfidentialitePage() {
     <main className="legal-page">
       <section className="legal-hero">
         <div className="container legal-hero-inner">
-          <p className="legal-kicker">Protection des donnees</p>
+          <p className="legal-kicker">Protection des données</p>
           <h1>Politique de confidentialité</h1>
           <p className="legal-intro">
             Informations relatives à la collecte, l&apos;utilisation, la conservation
             et la protection des données dans l&apos;application Skedioo.
+          </p>
+          <p className="legal-updated">
+            Dernière mise à jour : {LAST_UPDATED}
           </p>
         </div>
       </section>
@@ -182,21 +209,7 @@ function ConfidentialitePage() {
               <h2>{section.title}</h2>
 
               {section.content?.map((paragraph) => (
-                <p key={paragraph}>
-                  {paragraph === 'contact@skedioo.fr' ? (
-                    <a href="mailto:contact@skedioo.fr">contact@skedioo.fr</a>
-                  ) : paragraph === 'Email : contact@skedioo.fr' ? (
-                    <>
-                      Email : <a href="mailto:contact@skedioo.fr">contact@skedioo.fr</a>
-                    </>
-                  ) : paragraph === 'Site web : https://www.skedioo.fr' ? (
-                    <>
-                      Site web : <a href="https://www.skedioo.fr">https://www.skedioo.fr</a>
-                    </>
-                  ) : (
-                    paragraph
-                  )}
-                </p>
+                <p key={paragraph}>{renderParagraph(paragraph)}</p>
               ))}
 
               {section.groups?.map((group) => (
@@ -228,7 +241,9 @@ function ConfidentialitePage() {
                 </ul>
               ) : null}
 
-              {section.footer ? <p>{section.footer}</p> : null}
+              {[].concat(section.footer || []).map((paragraph) => (
+                <p key={paragraph}>{renderParagraph(paragraph)}</p>
+              ))}
             </article>
           ))}
         </div>
