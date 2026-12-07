@@ -29,6 +29,7 @@ function Footer({ isLegalPage = false }) {
           <h3>Ressources</h3>
           <a href="/mentions-legales">Mentions légales</a>
           <a href="/confidentialite">Confidentialité</a>
+          <a href="/conditions-utilisation">Conditions d&apos;utilisation</a>
         </div>
 
         <div>

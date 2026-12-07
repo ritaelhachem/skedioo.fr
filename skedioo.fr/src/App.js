@@ -7,6 +7,7 @@ import Showcase from './Components/Showcase';
 import Footer from './Components/Footer';
 import ConfidentialitePage from './Components/ConfidentialitePage';
 import MentionsLegalesPage from './Components/MentionsLegalesPage';
+import ConditionsUtilisationPage from './Components/ConditionsUtilisationPage';
 import slogo from './assets/img/Slogo.PNG';
 
 const SITE_URL = 'https://www.skedioo.fr';
@@ -23,6 +24,10 @@ const PAGE_SEO = {
   '/mentions-legales': {
     title: 'Mentions legales | Skedioo',
     description: 'Mentions legales du site Skedioo.',
+  },
+  '/conditions-utilisation': {
+    title: "Conditions d'utilisation | Skedioo",
+    description: "Conditions generales d'utilisation de l'application Skedioo.",
   },
 };
 
@@ -78,9 +83,10 @@ function App() {
   const [pathname, setPathname] = useState(getPathname());
   const isConfidentialitePage = pathname === '/confidentialite';
   const isMentionsPage = pathname === '/mentions-legales';
+  const isCguPage = pathname === '/conditions-utilisation';
   const isHomePage = pathname === '/';
-  const isKnownPage = isHomePage || isConfidentialitePage || isMentionsPage;
-  const isLegalPage = isConfidentialitePage || isMentionsPage;
+  const isKnownPage = isHomePage || isConfidentialitePage || isMentionsPage || isCguPage;
+  const isLegalPage = isConfidentialitePage || isMentionsPage || isCguPage;
 
   useEffect(() => {
     let favicon = document.querySelector("link[rel='icon']");
@@ -119,6 +125,8 @@ function App() {
         <ConfidentialitePage />
       ) : isMentionsPage ? (
         <MentionsLegalesPage />
+      ) : isCguPage ? (
+        <ConditionsUtilisationPage />
       ) : isHomePage ? (
         <main>
           <Hero />
